@@ -166,7 +166,7 @@ function agentBadge(a) {
 function agentLink(a, cls) {
   const st = AG_STATE[a.id] || {};
   if (st.ok) return `<a class="btn ${cls || ''}" href="${a.page}" target="_blank" rel="noopener">${ic('ext')}Ouvrir l’agent</a>`;
-  return `<span class="btn ${cls || ''}" aria-disabled="true">${ic('clock')}Page de l’agent en préparation</span>`;
+  return `<span class="btn ${cls || ''}" aria-disabled="true">${ic('clock')}Page en préparation</span>`;
 }
 
 /* ---------- vue : chaîne de valeur ---------- */
@@ -341,7 +341,7 @@ function vCofimba() {
 function vAgents() {
   const N = NODES(K());
   let h = `<div class="card"><h2>Cinq agents IA travaillent déjà sur la chaîne de Neemba</h2><p class="sub" style="margin:4px 0 0">Chacun tient un maillon, lit les données du métier, prépare le travail et laisse la décision à l’équipe. Rien ne part chez un client sans validation.</p></div>`;
-  h += `<div class="ag-grid">${D.agents.map(a => { const st = AG_STATE[a.id] || {}; const n = N.find(x => x.id === a.maillon); return `<div class="card ag-card"><div class="ag-top"><span class="ic">${ic(a.icone)}</span><div><b>${esc(a.nom)}</b><span>Maillon ${esc(n.nom.toLowerCase())}, Expert IA ${esc(a.expert)}</span></div></div>
+  h += `<div class="ag-grid">${D.agents.map(a => { const st = AG_STATE[a.id] || {}; const n = N.find(x => x.id === a.maillon); return `<div class="card ag-card"><div class="ag-top"><span class="ic">${ic(a.icone)}</span><div><b>${esc(a.nom)}</b><span>Maillon « ${esc(n.nom)} », Expert IA ${esc(a.expert)}</span></div></div>
     <span class="agb" style="border:0;padding:0;margin:0"><span class="on-b"><span class="pulse"></span>Agent actif</span></span>
     <p>${esc(a.role)}</p>
     <div class="ag-last"><b>Aujourd’hui ${esc(st.heure || a.heure)}</b> : ${esc(st.action || a.action)}</div>
